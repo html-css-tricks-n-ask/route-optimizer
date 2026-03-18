@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import LocationForm from "./components/LocationForm";
+import RouteResult from "./components/RouteResult";
+import { optimizeRoute } from "./utils/optimizeRoute";
 
 function App() {
+  const [locations, setLocations] = useState([]);
+  const [route, setRoute] = useState([]);
+
+  const addLocation = (loc) => {
+    setLocations([...locations, loc]);
+  };
+
+  const handleOptimize = () => {
+    const result = optimizeRoute(locations);
+    setRoute(result);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h2>Route Optimizer</h2>
+
+      <LocationForm addLocation={addLocation} />
+
+      <button onClick={handleOptimize}>Optimize Route</button>
+
+      <RouteResult route={route} />
     </div>
   );
 }
